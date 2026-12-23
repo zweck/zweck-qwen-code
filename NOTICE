@@ -1,0 +1,13 @@
+zweck Rust v0.1
+Copyright 2026 zweck
+
+This independent project trains and distributes a separate GGUF LoRA adapter.
+It changes inference by applying learned residual weights to a frozen model.
+It includes no base model shards.
+
+Qwen4-35B-A3B
+Copyright 2026 Alibaba Cloud
+https://huggingface.co/Qwen/Qwen4-35B-A3B
+Quantization by Unsloth
+https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ2_XXS
+The base model is available separately under the Apache License, Version 2.0.

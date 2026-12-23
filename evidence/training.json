@@ -1,0 +1,76 @@
+[
+  {
+    "device": "NVIDIA GeForce RTX 3090",
+    "seed": 3407,
+    "round": 1,
+    "trainable": 14254080,
+    "rank": 16,
+    "alpha": 16,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "in_proj_qkv",
+      "in_proj_z",
+      "out_proj"
+    ],
+    "lr": 3e-05,
+    "clip": 0.2,
+    "beta": 0,
+    "temperature": 0.85,
+    "group_size": 4,
+    "groups": 28,
+    "steps": 14,
+    "total_steps": 14,
+    "tokens": 6917,
+    "clipped": 113,
+    "elapsed_seconds": 205.50558393984102,
+    "peak_reserved_gib": 13.90625,
+    "peak_allocated_gib": 13.44322681427002,
+    "versions": {
+      "torch": "2.14.1",
+      "unsloth": "2026.12.8",
+      "peft": "0.22.0",
+      "gguf": "0.19.0",
+      "transformers": "5.18.0"
+    }
+  },
+  {
+    "device": "NVIDIA GeForce RTX 3090",
+    "seed": 3407,
+    "round": 2,
+    "trainable": 14254080,
+    "rank": 16,
+    "alpha": 16,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "in_proj_qkv",
+      "in_proj_z",
+      "out_proj"
+    ],
+    "lr": 3e-05,
+    "clip": 0.2,
+    "beta": 0,
+    "temperature": 0.85,
+    "group_size": 4,
+    "groups": 28,
+    "steps": 9,
+    "total_steps": 23,
+    "tokens": 4758,
+    "clipped": 71,
+    "elapsed_seconds": 100.76244310499169,
+    "peak_reserved_gib": 14.44921875,
+    "peak_allocated_gib": 13.952927589416504,
+    "versions": {
+      "torch": "2.14.1",
+      "unsloth": "2026.12.8",
+      "peft": "0.22.0",
+      "gguf": "0.19.0",
+      "transformers": "5.18.0"
+    }
+  }
+]

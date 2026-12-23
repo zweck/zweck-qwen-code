@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="What 23 GRPO updates taught a 2-bit coding model on one RTX 3090, including the failures that passed our tests.">
+<title>What 23 updates taught a 2-bit Rust model · zweck</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./" class="mark">zweck</a><nav><a href="./">Download</a><a href="benchmarks.html">Benchmarks</a><a href="experiment.html" aria-current="page">Research</a><a href="https://github.com/zweck/zweck-qwen-code">GitHub ↗</a><a href="https://huggingface.co/pjhauser/zweck-rust">Model ↗</a></nav></header>
+<main><article>
+<div class="kicker">Experiment 01 &nbsp; / &nbsp; 23 December 2026</div>
+<h1>What 23 updates taught a 2-bit Rust model</h1>
+<p class="pull">A Rust program earned a perfect reward for a boost button that stopped working after one tick. The test car had run out of charge before the bug could show up.</p>
+<p>That bug explains why I’m releasing <a href="https://huggingface.co/pjhauser/zweck-rust">zweck Rust v0.1</a> as an experiment. I wanted to know how close a small adapter on 2-bit Qwen4 could get to the 8-bit model on Rust. I got a promising result on game systems and a disappointing one on complete libraries. Along the way, the model found gaps in my tests.</p>
+<h2>Start with the hardest comparison</h2>
+<p>The main test gave each model 30 Rust libraries from Aider’s Polyglot benchmark. Each attempt replaced an entire <code>src/lib.rs</code>. If the code failed, the model saw its own draft and up to 1,800 characters of compiler or test feedback. It got one more try.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Results after feedback">
+<table><thead><tr><th>Model</th><th>Libraries</th><th>Bevy</th><th>HumanEval</th></tr></thead><tbody>
+<tr><td>2-bit base</td><td>6/30</td><td>26/48</td><td>141/156</td></tr>
+<tr><td class="z">zweck Rust</td><td class="z">5/30</td><td class="z">31/48</td><td class="z">139/156</td></tr>
+<tr><td>4-bit base</td><td>10/30</td><td>30/48</td><td>139/156</td></tr>
+<tr><td>8-bit base</td><td>9/30</td><td>29/48</td><td>146/156</td></tr>
+</tbody></table></div>
+<p class="note">Total solved with up to one retry. <a href="benchmarks.html">Explore individual outcomes and first attempts</a>.</p>
+<p>On the first attempt, 18 libraries from the unmodified 2-bit base failed to compile. The adapter reduced that number to 13. Both still solved just three libraries. Five more programs made it to the tests, and five more failed there.</p>
+<p>Take <code>variable-length-quantity</code>. The adapter returned bytes in the wrong order, even after feedback. In <code>grade-school</code> it let a student join multiple grades. The 8-bit model solved both. The adapter had wins of its own, including <code>word-count</code>, where handling apostrophes mattered. Across the full suite the adapter solved two libraries that 8-bit missed, while 8-bit solved six that the adapter missed.</p>
+<h2>How the training fit on one card</h2>
+<p>The base was <a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ2_XXS">Unsloth’s UD-IQ2_XXS quantization of Qwen4-35B-A3B</a>. I froze its weights and trained 14.25 million LoRA parameters. llama.cpp generated answers, then shut down before Unsloth ran the optimization. With embeddings offloaded to host memory, PyTorch’s peak reserved memory during training was 14.45 GiB on a 24 GiB RTX 3090.</p>
+<p>The final GGUF adapter adds 80.6 MB. Together with the two base shards it occupies 23.48 GB on disk, compared with 62.29 GB for the 8-bit deployment. The choice of quantization accounts for that storage saving. Running the larger model also required a different split across GPU and host memory.</p>
+<h2>Where the learning signal came from</h2>
+<p>I made 32 Bevy systems with randomized type names and 24 functions over integer slices. For each problem, the model sampled four answers. A sandbox compiled the code and ran its tests. A pass earned one point. A failure earned zero.</p>
+<p>Group Relative Policy Optimization (GRPO) compares each attempt with the others for that problem. If one answer passed and three failed, the update favored the passing answer. If they all failed or all passed, there was no difference to learn from. Only 23 of 56 groups supplied an update. On 20 Bevy problems, all four answers failed.</p>
+<p>For the second round, I generated answers with the first adapter and resumed its optimizer on new problems. The trainer recomputed old token probabilities before each round. Some ratios already exceeded the clipping threshold before the first update. Different kernels and numerical variation limit how closely that calculation tracks the sampling policy.</p>
+<h2>Three rewards I would take back</h2>
+<p>After reading the answers I added a second set of tests. The boost check now held the button down with charge left and room to accelerate. The generated code depended on a change signal, so it missed the next tick. Another system paired health values with the wrong labels when one actor had health but no label. A camera system treated the maximum signed coordinate as an empty world.</p>
+<p>All three earned positive training advantages. I kept the original checkpoint and published <a href="rewards.csv">the original rewards alongside the extra checks</a>. Passing the extra tests on the other 89 rewarded answers gives some reassurance, though other bugs could remain.</p>
+<h2>How much weight to give the Bevy result</h2>
+<p>Against the 2-bit base, the adapter gained eight Bevy tasks and lost three after feedback. That leaves just 11 disagreements. The two-sided paired sign test gives <em>p</em> = 0.227. In a separate check, shuffling the retry batches dropped the score from 31 to 29. Only 15 first answers passed exactly as submitted. Removing a surrounding Markdown fence raised that count to 22.</p>
+<p>On HumanEval Rust, the 8-bit base repaired 18 of its own failures and zweck repaired 12. When both models got the <a href="repairs.csv">same 29 broken drafts</a> from the 2-bit base, they fixed 17 and 16 respectively. That narrower gap on a selected subset makes it hard to attribute the original difference to repair skill alone.</p>
+<h2>What comes next</h2>
+<p>I’d start with fresh library tasks that need to maintain state across calls. I’d also test each reward against deliberately broken code, including implementations that compile. The boost button taught me exactly which test to write first. Give the car enough charge to accelerate twice.</p>
+<p class="note">The <a href="https://github.com/zweck/zweck-qwen-code/blob/v0.1/METHODS.md">methods and limitations</a> include the sampling recipe, deployment details and benchmark revisions. The public problems may have appeared in pretraining, and earlier experiments used these benchmarks. Independent replication on new tasks is still needed.</p>
+</article></main>
+<footer><span>zweck Rust · Experimental release</span><a href="benchmarks.html">Compare models →</a><a href="https://github.com/zweck/zweck-qwen-code">Training code ↗</a></footer>
+</body></html>

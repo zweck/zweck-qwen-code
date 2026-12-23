@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare zweck Rust v0.1 with three Qwen4 quantizations on 234 Rust tasks. Inspect first attempts, repairs and paired results.">
+<title>zweck Rust · Interactive benchmarks</title>
+<link rel="stylesheet" href="style.css">
+<script src="results.js" defer></script>
+</head>
+<body>
+<header><a href="./" class="mark">zweck</a><nav><a href="./">Download</a><a href="benchmarks.html" aria-current="page">Benchmarks</a><a href="experiment.html">Research</a><a href="https://github.com/zweck/zweck-qwen-code">GitHub ↗</a><a href="https://huggingface.co/pjhauser/zweck-rust">Model ↗</a></nav></header>
+<main>
+<div class="intro">
+<div class="kicker">Rust v0.1 &nbsp; / &nbsp; Experimental release</div>
+<h1>Can 2-bit Qwen close the gap?</h1>
+<p>On 30 Rust libraries, zweck solved five after feedback and 8-bit Qwen solved nine. The picture changes on Bevy systems. Explore all 234 tasks across four models.</p>
+</div>
+<div class="tools">
+<div class="group" role="group" aria-label="Benchmark">
+<button data-suite="poly" aria-pressed="true">Polyglot Rust</button><button data-suite="bevy" aria-pressed="false">Bevy ECS</button><button data-suite="rust" aria-pressed="false">HumanEval Rust</button>
+</div>
+<label>Scoring &nbsp; <select id="stage"><option value="final">After feedback</option><option value="first">First attempt</option><option value="raw" disabled>Raw first attempt · Bevy</option></select></label>
+</div>
+<div class="split">
+<section class="figure" aria-live="polite"><h2 id="chartTitle">Tasks solved</h2><div id="bars"></div><p id="note" class="note"></p></section>
+<aside><h3 id="takeaway">Complete libraries</h3><p id="copy">One correction was allowed for each failing draft. Each model saw its own diagnostics.</p><a href="experiment.html">Read the experiment →</a></aside>
+</div>
+<section class="section">
+<div class="spread"><h2>Task results</h2><div class="spread filters"><input id="search" type="search" aria-label="Search by task name" placeholder="Find a task"><select id="filter" aria-label="Filter by outcome"><option value="all">All outcomes</option><option value="wins">Only zweck vs 8-bit</option><option value="losses">Only 8-bit vs zweck</option><option value="diff">zweck and 2-bit differ</option><option value="repairs">zweck repaired</option></select></div></div>
+<p id="details" role="status">Loading comparison.csv…</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Scroll through model outcomes">
+<table><thead><tr><th scope="col">Task</th><th scope="col">2-bit base</th><th scope="col" class="z">zweck Rust</th><th scope="col">4-bit base</th><th scope="col">8-bit base</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">Qwen4-35B-A3B bases use UD-IQ2_XXS, UD-Q4_K_S and UD-Q8_K_XL. zweck adds an 80.6 MB adapter to the 2-bit base. Each chart covers its whole suite. Filters apply only to the table.</p>
+</section>
+</main>
+<footer><span>zweck Rust · 23 December 2026</span><a href="comparison.csv" download>Task scores CSV</a><a href="repairs.csv" download>Shared drafts CSV</a><a href="rewards.csv" download>Training rewards CSV</a></footer>
+</body></html>

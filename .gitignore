@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+.cache/
+.ruff_cache/
+target/
+runs/
+models/
+*.gguf
+*.safetensors
+*.pt
+*.log
+.env*
+!adapters/*/*.gguf

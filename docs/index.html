@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Download zweck-qwen-code, one local Qwen4 coding model with language-specific LoRA adapters. Explore the Rust release, training code and benchmarks.">
+<title>zweck-qwen-code · Download the model</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./" class="mark">zweck</a><nav><a href="./" aria-current="page">Download</a><a href="benchmarks.html">Benchmarks</a><a href="experiment.html">Research</a><a href="https://github.com/zweck/zweck-qwen-code">GitHub ↗</a></nav></header>
+<main>
+<div class="hero">
+<div>
+<div class="kicker">Experimental &nbsp; / &nbsp; v0.1</div>
+<h1>zweck-qwen-code</h1>
+<p class="lead">One local coding model with a shared 2-bit Qwen4 base. Choose a language adapter to change what it specializes in. The first release is for Rust.</p>
+<a class="cta" href="https://github.com/zweck/zweck-qwen-code/releases/download/v0.1/zweck-qwen-code-v0.1.zip">Download zweck-qwen-code <span aria-hidden="true">↓</span></a>
+<p class="note">ZIP includes the launcher and Rust adapter.<br>The first setup fetches the 23.4 GB base once.</p>
+</div>
+<figure class="diagram">
+<figcaption>Model on disk <strong>23.48 GB</strong></figcaption>
+<svg viewBox="0 0 376 216" role="img" aria-label="A Rust adapter sits on the shared Qwen4 base. The diagram is schematic.">
+<defs>
+<g id="slab">
+<path d="M46 75 185 19 330 75 191 134Z" fill="currentColor" stroke="#152b29" stroke-width="2"/>
+<path d="M46 75V88L191 147V134Z" fill="#abbfb5" stroke="#152b29" stroke-width="2"/>
+<path d="M191 134V147L330 88V75Z" fill="#679386" stroke="#152b29" stroke-width="2"/>
+</g>
+</defs>
+<use href="#slab" y="62" color="#b9d3c6"/>
+<use href="#slab" y="43" color="#c8ded3"/>
+<use href="#slab" y="24" color="#dfede3"/>
+<path d="M46 47V98M330 47V98M191 105V158" fill="none" stroke="#516461" stroke-dasharray="4 3"/>
+<path d="M88 46 185 7 287 46 190 88Z" fill="#bd4b26" stroke="#152b29" stroke-width="2"/>
+<path d="M88 46V56L190 98V88Z" fill="#923516" stroke="#152b29" stroke-width="2"/>
+<path d="M190 88V98L287 56V46Z" fill="#7f311b" stroke="#152b29" stroke-width="2"/>
+<text x="187" y="53" font-family="monospace" font-size="19" font-weight="bold" fill="#fff" text-anchor="middle">Rust</text>
+<text x="183" y="122" font-family="monospace" font-size="15" font-weight="bold" fill="#152b29" text-anchor="middle">Qwen4</text>
+</svg>
+<div class="legend"><span>Rust LoRA</span><b>80.6 MB</b></div><div class="legend base"><span>Qwen4-35B-A3B</span><b>23.40 GB</b></div>
+</figure>
+</div>
+<section class="section">
+<div class="spread"><h2>Language adapters</h2><a href="https://github.com/zweck/zweck-qwen-code/tree/v0.1/adapters">Browse weights on GitHub ↗</a></div>
+<p class="note">Already have the UD-IQ2_XXS base? Each language is also available as a separate GGUF LoRA on Hugging Face.</p>
+<div class="adapter">
+<div><span class="badge">rs</span><strong>zweck Rust</strong></div>
+<span>v0.1 &nbsp; · &nbsp; GRPO &nbsp; · &nbsp; 80.6 MB</span>
+<a href="https://huggingface.co/pjhauser/zweck-rust">Model card ↗</a>
+<a href="https://huggingface.co/pjhauser/zweck-rust/resolve/v0.1/zweck-rust-grpo.gguf?download=true">Download Rust ↓</a>
+</div>
+</section>
+<section class="setup">
+<h2>Run locally</h2>
+<p>Unzip the package and open a terminal in its folder. Use Python 3.11 or later and a <a href="https://github.com/ggml-org/llama.cpp/tree/a4e5552dbbb8128d5a3335b7dafba40a45a24eac">llama-server build with Qwen4 support</a>. The launcher checks both shards and the adapter before serving on localhost.</p>
+<pre><code>python3 zweck.py download rust
+python3 zweck.py serve rust</code></pre>
+<p>Connect your client to <code>http://127.0.0.1:8080/v1</code> with the model name <code>zweck-qwen-code</code>. To reuse existing weights, add <code>--base-dir</code> followed by the directory containing <code>UD-IQ2_XXS</code> to both commands.</p>
+<a href="https://github.com/zweck/zweck-qwen-code/releases/tag/v0.1">Release notes and checksums ↗</a>
+</section>
+<section class="section closing">
+<div class="kicker">Rust &nbsp; / &nbsp; 234 benchmark tasks</div>
+<h2>Where did the adapter help?</h2>
+<p>After feedback, zweck Rust solved 31 of 48 Bevy systems against 26 for the same base. On complete libraries it solved 5 of 30 against 6. The Bevy lead narrowed when retry order changed.</p>
+<a href="benchmarks.html">Explore the results →</a>
+</section>
+</main>
+<footer><span>zweck · Experimental coding models</span><a href="https://github.com/zweck/zweck-qwen-code/blob/v0.1/LICENSE">Apache 2.0</a><a href="https://github.com/zweck/zweck-qwen-code/blob/v0.1/TRAINING.md">Training guide ↗</a></footer>
+</body></html>

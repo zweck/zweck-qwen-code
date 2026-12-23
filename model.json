@@ -1,0 +1,34 @@
+{
+  "base": {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+    "files": {
+      "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf": {
+        "sha256": "514843cfeff9b3d621db01b91ede4607b8796b2a3ad84a22120914bbc1cfa295",
+        "size": 11876524128
+      },
+      "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00002-of-00002.gguf": {
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+        "size": 11520258240
+      }
+    }
+  },
+  "name": "zweck-qwen-code",
+  "version": "v0.1",
+  "adapters": {
+    "rust": {
+      "name": "zweck Rust",
+      "language": "Rust",
+      "training": "GRPO",
+      "format": "GGUF LoRA",
+      "scale": 1.0,
+      "rank": 16,
+      "size_bytes": 80623456,
+      "sha256": "f9c61dc035adc87ce4651848a002073a9ae92138c880968f5174d1500b9e4d9e",
+      "file": "adapters/rust/zweck-rust-grpo.gguf",
+      "version": "v0.1",
+      "repo": "pjhauser/zweck-rust",
+      "architecture": "qwen4exp"
+    }
+  }
+}
